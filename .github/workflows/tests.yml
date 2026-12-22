@@ -4,6 +4,13 @@ name: 'Tests'
 on:
   workflow_dispatch:
 
+  push: # Needed to create the coverage baseline on the default branch
+    branches:
+      - main
+    paths:
+      - "src/**"
+      - "tests/**"
+
   pull_request:
     types: [opened, reopened, edited, synchronize]
     branches:
@@ -40,10 +47,13 @@ jobs:
       issues: read
       checks: write
       pull-requests: write
+      code-quality: write # To upload the coverage to GitHub Code Quality
 
     steps:
     - name: "Checkout"
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      with:
+        ref: ${{ github.event.pull_request.head.sha || github.sha }} # PR head (not the merge commit) so coverage lines map to the diff
 
     - name: "Setup .NET"
       uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73
@@ -84,6 +94,14 @@ jobs:
         name: 'Coverage'
         path: ${{ github.workspace }}/Cobertura.xml
         if-no-files-found: error
+
+    - name: "Upload Coverage to GitHub Code Quality"
+      if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository # Forks have no write token
+      uses: actions/upload-code-coverage@2b21a77928be8d5168c2b9581a67f2adbebacc52 # v1
+      with:
+        file: Cobertura.xml
+        language: C#
+        label: code-coverage/dotnet
 
     - name: "Publish code coverage report"
       uses: irongut/CodeCoverageSummary@51cc3a756ddcd398d447c044c02cb6aa83fdae95
