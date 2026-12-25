@@ -1,10 +1,42 @@
 # This jq filter transforms a mutation testing report to the SonarQube generic issue import format.
+#
+# Requires `--arg repositoryRoot <path>`: the Stryker report has absolute file paths, but SonarQube
+# only finds a file by its path relative to the repository root (e.g. `src/Program.cs`) and silently
+# ignores the issues of any file it can't find. A file outside that root fails the conversion.
 
 .framework.name as $frameworkName
-| .projectRoot as $projectRoot
+| ($frameworkName // "Mutation Testing") as $engineId
 | .files
 | to_entries
 | {
+    rules: [
+        {
+            id: "MutantSurvived",
+            name: "Surviving mutant",
+            description: "A mutant survived after running the tests, which means the tests do not detect the introduced change.",
+            engineId: $engineId,
+            cleanCodeAttribute: "TESTED",
+            impacts: [
+                {
+                    softwareQuality: "MAINTAINABILITY",
+                    severity: "MEDIUM"
+                }
+            ]
+        },
+        {
+            id: "MutantNoCoverage",
+            name: "Uncovered mutant",
+            description: "A mutant was not covered by any of the tests.",
+            engineId: $engineId,
+            cleanCodeAttribute: "TESTED",
+            impacts: [
+                {
+                    softwareQuality: "MAINTAINABILITY",
+                    severity: "LOW"
+                }
+            ]
+        }
+    ],
     issues: map(
         .value.mutants[] as $mutants
         | del(.value) as $file
@@ -18,8 +50,8 @@
             end
         ) as $mutation
         | {
-            engineId: ($frameworkName // "Mutation Testing"),
             ruleId: ("Mutant" + .status),
+            effortMinutes: 10,
             primaryLocation: {
                 message: (
                     if .status == "NoCoverage" then
@@ -29,10 +61,12 @@
                     end
                 ),
                 filePath: (
-                    if $projectRoot then
-                        $file.key | sub("^" + $projectRoot + "/"; "")
+                    ($repositoryRoot + "/") as $prefix
+                    # An empty root would give the prefix "/", which every Linux path starts with
+                    | if $repositoryRoot != "" and ($file.key | startswith($prefix)) then
+                        $file.key | ltrimstr($prefix)
                     else
-                        $file.key
+                        error("'\($file.key)' is not inside repositoryRoot '\($repositoryRoot)'")
                     end
                 ),
                 textRange: {
@@ -41,10 +75,7 @@
                     startColumn: (.location.start.column - 1),
                     endColumn: (.location.end.column - 1)
                 }
-            },
-            type: "CODE_SMELL",
-            severity: "MAJOR",
-            effortMinutes: 10
+            }
         }
     )
 }
