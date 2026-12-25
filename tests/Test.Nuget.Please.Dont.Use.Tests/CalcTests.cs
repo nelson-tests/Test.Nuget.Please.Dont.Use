@@ -136,5 +136,20 @@ namespace Test.Nuget.Please.Dont.Use.Tests
             // Assert
             act.Should().Be(1);
         }
+
+        [Fact]
+        public void MinValueAndMinusOne_Mod_Zero()
+        {
+            // Arrange
+            var calc = new Calc(int.MinValue, -1);
+
+
+            // Act
+            var act = calc.Mod();
+
+
+            // Assert
+            act.Should().Be(0);
+        }
     }
 }

@@ -24,7 +24,10 @@
         /// <summary>Multiplies the two values without overflowing the <see cref="int"/> range.</summary>
         /// <returns>The product of <see cref="Value1"/> and <see cref="Value2"/>.</returns>
         public double Mult() => (double)Value1 * Value2;
-        public int Mod() => Value1 % Value2;
+        /// <summary>Returns the remainder of dividing the first value by the second.</summary>
+        /// <returns>The remainder, which is zero when <see cref="Value2"/> is -1.</returns>
+        /// <exception cref="System.DivideByZeroException"><see cref="Value2"/> is zero.</exception>
+        public int Mod() => Value2 == -1 ? 0 : Value1 % Value2;
     }
 
     
