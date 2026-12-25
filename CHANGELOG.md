@@ -18,8 +18,6 @@
 when age is negative. Validate the age before creating a Promo, or handle
 the exception.
 
-Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
-
 # [1.15.0](https://github.com/nelson-tests/Test.Nuget.Please.Dont.Use/compare/v1.14.0...v1.15.0) (2026-12-25)
 
 
@@ -41,8 +39,6 @@ truncated one, and no longer throws DivideByZeroException when Value2 is
 zero: it returns an infinity, or NaN for 0 / 0. Use Math.Truncate on the
 result to keep the old value, and check Value2 instead of catching the
 exception.
-
-Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
 
 # [1.14.0](https://github.com/nelson-tests/Test.Nuget.Please.Dont.Use/compare/v1.13.1...v1.14.0) (2026-12-25)
 
