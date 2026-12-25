@@ -62,7 +62,8 @@ Current state (checked): **Code Quality is not enabled** on this repository.
 ### Step 1: Enable Code Quality
 `Settings` > `Security and quality` > `Code quality` > **Enable code quality**.
 
-- It **incurs Actions-minutes charges** (scans the default branch and every PR).
+- The settings page warns about Actions-minutes charges. See [Costs](#costs) below: for this public repo it should be free.
+- Do **not** turn on the *AI findings* scans (they use paid AI credits). Coverage does not need them.
 - GitHub may open a PR with an AI-generated coverage workflow. You do not need it, because `tests.yml` already uploads
   coverage. Close that PR, or merge it only if you want its workflow instead (avoid uploading twice).
 
@@ -99,6 +100,28 @@ Required checks currently in the ruleset: `CodeQL`, `CodeQL Analyze (csharp)`, `
 - Require code quality results (Errors). Note: **this has no effect until Code Quality is enabled** (Step 1)
 - Require signed commits
 
+## Costs
+
+Code Quality billing has three parts ([GitHub Code Quality billing](https://docs.github.com/en/billing/concepts/product-billing/github-code-quality)):
+
+| Part | What it is | This repo (public, owned by an organization) |
+|---|---|---|
+| GitHub Actions minutes | Code Quality scans run as Actions workflows | Free: minutes are free on public repositories |
+| Per-committer license | Each unique active committer (pushed in the last 90 days) uses one license | **Assume it is charged: $10 per active committer per month.** The docs say public org repos can enable Code Quality without a paid plan, but do not say the license is waived, and the confirmation dialog (below) shows no public-repo exemption |
+| AI credits | Only for AI findings and "assign findings to Copilot" (1 credit = $0.01) | Only if you turn those on. Coverage does not need them |
+
+The confirmation dialog shown when clicking **Enable code quality** lists these costs:
+
+![Enable Code Quality dialog](images/enable-code-quality-cost-dialog.png)
+
+> An earlier version of this guide said it should be free for public repos. That was an inference, not confirmed.
+> Click **Cancel** if you do not want to pay.
+
+Requirements and limits:
+- Only **organization-owned** repositories can enable Code Quality. Personal repositories cannot, public or private.
+- Public repositories in an organization on GitHub Free can enable it. Private or internal repositories need a paid plan and billing set up.
+- If the repository becomes private (or the organization is downgraded to Free), CodeQL scans are skipped.
+
 ## Verify
 
 - [ ] PR shows a `github-code-quality[bot]` comment with coverage % and per-file changes.
@@ -110,11 +133,31 @@ Required checks currently in the ruleset: `CodeQL`, `CodeQL Analyze (csharp)`, `
 | Symptom | Cause / fix |
 |---|---|
 | `This file is not a Cobertura XML report` | Upload `Cobertura.xml` (ReportGenerator output), not lcov or opencover. |
+| `Coverage upload failed (HTTP 403): Code quality is not enabled for this repository` | Enable Code Quality (Step 1), then re-run the job. The `Test project` job fails until then, and it is a required check. To avoid failing while it is off, add `fail-on-error: false` to the upload step (coverage is then not recorded) |
 | `Resource not accessible by integration` | Missing `code-quality: write` in the job permissions. |
 | Rule never blocks | No upload for the commit, or the upload job is not a required check. |
 | No comment on fork PRs | Expected, forks have no write token (step is skipped). |
 | Drop rule seems ignored | There is no baseline: run `Tests` on `main` first. |
 | Rule option not visible | Code Quality not enabled, or plan does not include it. |
+
+## Free alternative (no Code Quality)
+
+The ruleset option **Require minimum code coverage** only works with Code Quality (paid, see [Costs](#costs)).
+To block low coverage without it, make the coverage step itself fail:
+
+In `.github/workflows/tests.yml`, step "Publish code coverage report" (`irongut/CodeCoverageSummary`):
+
+```yaml
+fail_below_min: true   # was false (informative only)
+thresholds: "60 80"    # first = minimum that fails the job, second = "good" level
+```
+
+The `Test project` job already is a required status check in the `main` ruleset, so a PR below the minimum cannot merge.
+In that case also remove the `Upload Coverage to GitHub Code Quality` step (it fails with HTTP 403 while Code Quality is off).
+Limits: it checks only the absolute minimum (no "maximum drop vs `main`"), and there is no `github-code-quality[bot]` comment
+(the existing sticky coverage comment from `tests.yml` stays).
+
+Another free option: SonarCloud's quality gate (coverage on new code), already analyzed by `sonarcloud-and-mutations.yml`.
 
 ## SonarCloud vs this rule
 
@@ -124,6 +167,7 @@ coverage uploaded by `tests.yml`. Use one, or both with consistent thresholds.
 
 ## References
 
+- [GitHub Code Quality billing](https://docs.github.com/en/billing/concepts/product-billing/github-code-quality)
 - [Setting code coverage thresholds for pull requests](https://docs.github.com/en/code-security/how-tos/maintain-quality-code/restrict-code-coverage)
 - [Setting up code coverage for your repository](https://docs.github.com/en/code-security/how-tos/maintain-quality-code/set-up-code-coverage)
 - [`actions/upload-code-coverage`](https://github.com/actions/upload-code-coverage)
