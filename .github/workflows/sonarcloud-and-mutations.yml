@@ -137,7 +137,7 @@ jobs:
           -O ${{ github.workspace }}/mutations
 
     - name: "Convert report to Sonar"
-      run: jq -f tests/mutation-report-to-sonar.jq '${{ github.workspace }}/mutations/reports/mutation-report.json' > '${{ github.workspace }}/mutations/reports/mutation-sonar.json'
+      run: jq --arg repositoryRoot '${{ github.workspace }}/dasd/dasd' -f tests/mutation-report-to-sonar.jq '${{ github.workspace }}/mutations/reports/mutation-report.json' > '${{ github.workspace }}/mutations/reports/mutation-sonar.json'
 
     - name: "Add Stryker Report in PR Comment"
       uses: marocchino/sticky-pull-request-comment@ce9fea08e4be7d9049893dc16adce10d344b6b2c
@@ -164,7 +164,7 @@ jobs:
           /o:"${{ env.SONAR_ORGANIZATION }}" \
           /d:sonar.token="$SONAR_TOKEN" \
           /d:sonar.host.url="https://sonarcloud.io" \
-          /d:sonar.cs.vscoveragexml.reportsPaths=coverage.xml \
+          /d:sonar.cs.vscoveragexml.reportsPaths="${{ github.workspace }}/coverage-results/*.xml" \
           /d:sonar.vstest.reportsPaths="**/*.trx" \
           /d:sonar.projectBaseDir="$(pwd)" \
           /d:sonar.scanner.scanAll=false \
@@ -175,5 +175,5 @@ jobs:
           /d:sonar.externalIssuesReportPaths="${{ github.workspace }}/mutations/reports/mutation-sonar.json" \
           /s:"$(pwd)/SonarQube.Analysis.xml"
         dotnet build -c Release --no-incremental
-        ./.sonar/scanner/dotnet-coverage collect "dotnet test -c Release --no-restore --no-build --logger trx" -f xml -o "coverage.xml"
+        dotnet test -c Release --no-restore --no-build --results-directory "${{ github.workspace }}/coverage-results" -- --report-trx --coverage --coverage-output-format xml
         ./.sonar/scanner/dotnet-sonarscanner end /d:sonar.token="$SONAR_TOKEN"
