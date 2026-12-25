@@ -17,11 +17,18 @@ on:
       - main
 
 
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+
 env:
-  FRAMEWORK_VERSION: 'net10.0'
+  FRAMEWORK_VERSION: 'net11.0'
 
   PROJECT_FILE: 'Test.Nuget.Please.Dont.Use.csproj'
-  TEST_PROJECT_PATH: 'tests/Test.Nuget.Please.Dont.Use.Tests/Test.Nuget.Please.Dont.Use.Tests.csproj'
+  TEST_PROJECT_PATH: 'tests/Test.Nuget.Please.Dont.Use.Tests'
 
   # Set up the .NET environment to improve test performance and reliability
   DOTNET_CLI_TELEMETRY_OPTOUT: true # Disable .NET CLI telemetry
@@ -31,9 +38,7 @@ env:
   NUGET_XMLDOC_MODE: skip # Disable NuGet XML documentation generation
 
   SONAR_ORGANIZATION: 'nelson-tests'
-
-
-permissions: {}
+  SONAR_PROJECT_KEY: 'nelson-tests_Test.Nuget.Please.Dont.Use'
 
 
 jobs:
@@ -41,6 +46,7 @@ jobs:
   sonar-scanner:
     name: "Sonar Scanner and Mutation Tests"
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     permissions:
       contents: read
       pull-requests: write # To can create a comment with the results
@@ -117,11 +123,11 @@ jobs:
         dotnet tool update dotnet-coverage --tool-path ./.sonar/scanner
 
     - name: "Run Stryker"
+      working-directory: ${{ env.TEST_PROJECT_PATH }}
       env:
         STRYKER_API_KEY: ${{ secrets.STRYKER_API_KEY }}
       run: |
         dotnet stryker \
-          -tp ${{ env.TEST_PROJECT_PATH }} \
           -p ${{ env.PROJECT_FILE }} \
           --reporter json \
           --reporter markdown \
@@ -134,7 +140,7 @@ jobs:
       run: jq -f tests/mutation-report-to-sonar.jq '${{ github.workspace }}/mutations/reports/mutation-report.json' > '${{ github.workspace }}/mutations/reports/mutation-sonar.json'
 
     - name: "Add Stryker Report in PR Comment"
-      uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88
+      uses: marocchino/sticky-pull-request-comment@ce9fea08e4be7d9049893dc16adce10d344b6b2c
       if: github.event_name == 'pull_request'
       with:
         header: stryker-report
@@ -152,10 +158,9 @@ jobs:
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} # Needed to get PR information, if any
         SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-        SONAR_PROJECT_KEY: ${{ secrets.SONAR_PROJECT_KEY }}
       run: |
         ./.sonar/scanner/dotnet-sonarscanner begin \
-          /k:"$SONAR_PROJECT_KEY" \
+          /k:"${{ env.SONAR_PROJECT_KEY }}" \
           /o:"${{ env.SONAR_ORGANIZATION }}" \
           /d:sonar.token="$SONAR_TOKEN" \
           /d:sonar.host.url="https://sonarcloud.io" \

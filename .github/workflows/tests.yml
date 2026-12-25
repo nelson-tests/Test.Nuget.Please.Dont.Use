@@ -10,9 +10,17 @@ on:
       - main
 
 
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+
 env:
-  SDK_VERSION_9: '9.0.310'
-  SDK_VERSION_8: '8.0.417'
+  SDK_VERSION_10: '10.0.405'
+  SDK_VERSION_9: '9.0.321'
+  SDK_VERSION_8: '8.0.428'
   SDK_VERSION_7: '7.0.410'
   SDK_VERSION_6: '6.0.428'
   SDK_VERSION_5: '5.0.408'
@@ -27,14 +35,12 @@ env:
   NUGET_XMLDOC_MODE: skip # Disable NuGet XML documentation generation
 
 
-permissions: {}
-
-
 jobs:
 
   test-project:
     name: "Test project"
     runs-on: ubuntu-22.04
+    timeout-minutes: 10
     permissions:
       contents: read
       issues: read
@@ -50,6 +56,7 @@ jobs:
       with:
         global-json-file: 'global.json'
         dotnet-version: |
+          ${{ env.SDK_VERSION_10 }}
           ${{ env.SDK_VERSION_9 }}
           ${{ env.SDK_VERSION_8 }}
           ${{ env.SDK_VERSION_7 }}
@@ -67,7 +74,7 @@ jobs:
       run: dotnet test --configuration Release --no-build --verbosity normal --results-directory ${{ github.workspace }}/${{ env.COVERAGE_REPORT_DIRECTORY }} --collect:"XPlat Code Coverage"
 
     - name: "Combine Coverage Reports" # This is because one report is produced per project, and we want one result for all of them.
-      uses: danielpalme/ReportGenerator-GitHub-Action@70c37c4d588cff5bf9cf190830c6f01dfcfb884b
+      uses: danielpalme/ReportGenerator-GitHub-Action@fd404d06b34ea07a99ad9bf691bfc0b2cb9fcdb4
       with:
         reports: "**/*.cobertura.xml" # REQUIRED # The coverage reports that should be parsed (separated by semicolon). Globbing is supported.
         targetdir: "${{ github.workspace }}" # REQUIRED # The directory where the generated report should be saved.
@@ -99,7 +106,7 @@ jobs:
         thresholds: "10 30"
 
     - name: "Add Coverage in PR Comment"
-      uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88
+      uses: marocchino/sticky-pull-request-comment@ce9fea08e4be7d9049893dc16adce10d344b6b2c
       if: github.event_name == 'pull_request'
       with:
         header: coverage-report
@@ -115,7 +122,7 @@ jobs:
         if-no-files-found: error
 
     - name: "Publish Test Results"
-      uses: dorny/test-reporter@d1b5dff021aa968b288b02285a8bf47471c5928a
+      uses: dorny/test-reporter@cfe4f467e06cc05e761e95598cef167f4cdde525
       if: always()
       with:
         name: "Test Results"
