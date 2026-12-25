@@ -1,3 +1,27 @@
+# [1.15.0](https://github.com/nelson-tests/Test.Nuget.Please.Dont.Use/compare/v1.14.0...v1.15.0) (2026-12-25)
+
+
+### Bug Fixes
+
+* **calc:** prevent integer overflow in Mult ([192d7a8](https://github.com/nelson-tests/Test.Nuget.Please.Dont.Use/commit/192d7a8b20384981b82a2fb0a042a3dd54b3468b))
+* **calc:** return fractional result from Div ([23b4ede](https://github.com/nelson-tests/Test.Nuget.Please.Dont.Use/commit/23b4ede39f3fbdd0021844f6793642c03b992a7f))
+
+
+### Features
+
+* **promo:** add IsMinor method ([fede227](https://github.com/nelson-tests/Test.Nuget.Please.Dont.Use/commit/fede227aea1b1684e8dd952d596a3f5110a83909))
+
+
+### BREAKING CHANGES
+
+* **calc:** Calc.Div() now returns the exact quotient instead of the
+truncated one, and no longer throws DivideByZeroException when Value2 is
+zero: it returns an infinity, or NaN for 0 / 0. Use Math.Truncate on the
+result to keep the old value, and check Value2 instead of catching the
+exception.
+
+Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+
 # [1.14.0](https://github.com/nelson-tests/Test.Nuget.Please.Dont.Use/compare/v1.13.1...v1.14.0) (2026-12-25)
 
 
