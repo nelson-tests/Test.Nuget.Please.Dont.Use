@@ -87,6 +87,28 @@ namespace Test.Nuget.Please.Dont.Use.Tests
         }
 
         [Fact]
+        public void TwoAndFive_Min_Two()
+        {
+            // Arrange && Act
+            var act = MyTestClass.Min(2, 5);
+
+
+            // Assert
+            act.Should().Be(2);
+        }
+
+        [Fact]
+        public void FiveAndTwo_Min_Two()
+        {
+            // Arrange && Act
+            var act = MyTestClass.Min(5, 2);
+
+
+            // Assert
+            act.Should().Be(2);
+        }
+
+        [Fact]
         public void Test3()
         {
             // Arrange && Act
