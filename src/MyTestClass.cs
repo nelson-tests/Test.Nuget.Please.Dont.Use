@@ -36,5 +36,11 @@ namespace Test.Nuget.Please.Dont.Use
         /// <param name="b">The second value.</param>
         /// <returns>The larger value.</returns>
         public static int Max(int a, int b) => Math.Max(a, b);
+
+        /// <summary>Returns the smaller of two values.</summary>
+        /// <param name="a">The first value.</param>
+        /// <param name="b">The second value.</param>
+        /// <returns>The smaller value.</returns>
+        public static int Min(int a, int b) => Math.Min(a, b);
     }
 }
