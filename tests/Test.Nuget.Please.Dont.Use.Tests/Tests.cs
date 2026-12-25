@@ -17,6 +17,20 @@ namespace Test.Nuget.Please.Dont.Use.Tests
             act.Should().StartWith("Hello World. Year: ");
         }
 
+        [Theory]
+        [InlineData("  Ana  ", "Hello Ana.")]
+        [InlineData("Ana", "Hello Ana.")]
+        [InlineData(null, "Hello .")]
+        public void Name_YourTestMethod_Trimmed(string name, string expected)
+        {
+            // Arrange && Act
+            var act = MyTestClass.YourTestMethod(name);
+
+
+            // Assert
+            act.Should().Be(expected);
+        }
+
         [Fact]
         public void Test2()
         {
