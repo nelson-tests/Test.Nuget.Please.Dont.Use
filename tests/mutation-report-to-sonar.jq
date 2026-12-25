@@ -1,10 +1,13 @@
 # This jq filter transforms a mutation testing report to the SonarQube generic issue import format.
 #
-# Requires `--arg repositoryRoot <path>`: the Stryker report has absolute file paths, but SonarQube
-# only finds a file by its path relative to the repository root (e.g. `src/Program.cs`) and silently
-# ignores the issues of any file it can't find. A file outside that root fails the conversion.
+# Optional `--arg repositoryRoot <path>`, by default the folder the command runs from: the Stryker
+# report has absolute file paths, but SonarQube only finds a file by its path relative to the
+# repository root (e.g. `src/Program.cs`) and silently ignores the issues of any file it can't find.
+# A file outside that root fails the conversion.
 
-.framework.name as $frameworkName
+# The last "" makes the conversion fail when there is neither an argument nor a PWD
+($ARGS.named.repositoryRoot // $ENV.PWD // "") as $repositoryRoot
+| .framework.name as $frameworkName
 | ($frameworkName // "Mutation Testing") as $engineId
 | .files
 | to_entries
