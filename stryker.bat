@@ -1,4 +1,6 @@
 dotnet tool restore
 dotnet restore
 dotnet build --no-restore
-dotnet stryker -tp tests/Test.Nuget.Please.Dont.Use.Tests/Test.Nuget.Please.Dont.Use.Tests.csproj --reporter cleartext --reporter html -o
+pushd tests\Test.Nuget.Please.Dont.Use.Tests
+dotnet stryker -p Test.Nuget.Please.Dont.Use.csproj --reporter json --reporter cleartext --reporter html -o
+popd

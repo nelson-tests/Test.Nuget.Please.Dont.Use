@@ -1,3 +1,11 @@
+# [1.14.0](https://github.com/nelson-tests/Test.Nuget.Please.Dont.Use/compare/v1.13.1...v1.14.0) (2026-12-25)
+
+
+### Features
+
+* add .NET 11 support ([ba95710](https://github.com/nelson-tests/Test.Nuget.Please.Dont.Use/commit/ba9571083397e388a49ad739a3c9d5d91c1df241))
+* **calc:** add Mod method ([9c38720](https://github.com/nelson-tests/Test.Nuget.Please.Dont.Use/commit/9c387205315ebf5e1818585679d669d192bb72ed))
+
 ## [1.13.1](https://github.com/nelson-tests/Test.Nuget.Please.Dont.Use/compare/v1.13.0...v1.13.1) (2026-08-15)
 
 
