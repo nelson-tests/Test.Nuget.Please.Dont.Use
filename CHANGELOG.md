@@ -1,3 +1,25 @@
+# [2.0.0](https://github.com/nelson-tests/Test.Nuget.Please.Dont.Use/compare/v1.15.0...v2.0.0) (2026-12-25)
+
+
+### Bug Fixes
+
+* **calc:** prevent overflow in Mod when dividing by -1 ([b4237c5](https://github.com/nelson-tests/Test.Nuget.Please.Dont.Use/commit/b4237c50ea70295da123b136f85a2dc43332b9cd))
+* **promo:** reject negative ages ([ec05e9f](https://github.com/nelson-tests/Test.Nuget.Please.Dont.Use/commit/ec05e9f574926234548fb2ee80839c36b00f6d12))
+
+
+### Features
+
+* **calc:** add Pow method ([70a0896](https://github.com/nelson-tests/Test.Nuget.Please.Dont.Use/commit/70a0896066f2f2c7c1d3197450acf3149b2117a6))
+
+
+### BREAKING CHANGES
+
+* **promo:** new Promo(age) now throws ArgumentOutOfRangeException
+when age is negative. Validate the age before creating a Promo, or handle
+the exception.
+
+Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+
 # [1.15.0](https://github.com/nelson-tests/Test.Nuget.Please.Dont.Use/compare/v1.14.0...v1.15.0) (2026-12-25)
 
 
