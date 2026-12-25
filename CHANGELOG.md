@@ -1,3 +1,23 @@
+# [3.0.0](https://github.com/nelson-tests/Test.Nuget.Please.Dont.Use/compare/v2.0.0...v3.0.0) (2026-12-25)
+
+
+### Bug Fixes
+
+* **math:** prevent integer overflow in Mult ([e0637f5](https://github.com/nelson-tests/Test.Nuget.Please.Dont.Use/commit/e0637f5b08d6cb6c55a0c2d2d34f7207dbe352de))
+* **greeting:** trim white space from the name ([1af36b3](https://github.com/nelson-tests/Test.Nuget.Please.Dont.Use/commit/1af36b363c9e54738ba69a8a5d672f930b20a2c7))
+
+
+### Features
+
+* **math:** add Max method ([186e492](https://github.com/nelson-tests/Test.Nuget.Please.Dont.Use/commit/186e49285a4c46b5f075f97897ab6b2a249f6239))
+
+
+### BREAKING CHANGES
+
+* **math:** MyTestClass.Mult(int, int) now returns long instead of
+int. Recompile callers, and store the result in a long or cast it with
+checked((int)result).
+
 # [2.0.0](https://github.com/nelson-tests/Test.Nuget.Please.Dont.Use/compare/v1.15.0...v2.0.0) (2026-12-25)
 
 
