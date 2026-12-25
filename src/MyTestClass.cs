@@ -10,7 +10,10 @@ namespace Test.Nuget.Please.Dont.Use
         /// <returns>The greeting.</returns>
         public static string YourTestMethod(string name) => $"Hello {name?.Trim()}.";
         public static string Welcome() => $"Welcome!!";
-        public static string WeTestMethod(string we) => $"We are {we}.";
+        /// <summary>Describes a group, ignoring surrounding white space.</summary>
+        /// <param name="we">The description of the group.</param>
+        /// <returns>The sentence.</returns>
+        public static string WeTestMethod(string we) => $"We are {we?.Trim()}.";
 
         public static int Sum(int a, int b) => a + b;
         public static int Sum(int a, int b, int c) => a + b + c;
