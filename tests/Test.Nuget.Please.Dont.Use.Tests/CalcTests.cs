@@ -53,6 +53,39 @@ namespace Test.Nuget.Please.Dont.Use.Tests
             act.Should().Be(3);
         }
 
+        [Fact]
+        public void SevenAndTwo_Div_KeepsFraction()
+        {
+            // Arrange
+            var calc = new Calc(7, 2);
+
+
+            // Act
+            var act = calc.Div();
+
+
+            // Assert
+            act.Should().Be(3.5);
+        }
+
+        [Theory]
+        [InlineData(1, double.PositiveInfinity)]
+        [InlineData(-1, double.NegativeInfinity)]
+        [InlineData(0, double.NaN)]
+        public void ByZero_Div_DoesNotThrow(int value1, double expected)
+        {
+            // Arrange
+            var calc = new Calc(value1, 0);
+
+
+            // Act
+            var act = calc.Div();
+
+
+            // Assert
+            act.Equals(expected).Should().BeTrue();
+        }
+
 
 
         [Fact]
