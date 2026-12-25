@@ -12,7 +12,9 @@
             Value2 = value2;
         }
 
-        public int Sum() => Value1 + Value2;
+        /// <summary>Adds the two values without overflowing the <see cref="int"/> range.</summary>
+        /// <returns>The sum, as a <see cref="long"/>.</returns>
+        public long Sum() => (long)Value1 + Value2;
 
         public int Sub() => Value1 - Value2;
         /// <summary>Divides the first value by the second, keeping the fractional part.</summary>
