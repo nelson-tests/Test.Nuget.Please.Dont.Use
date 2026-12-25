@@ -19,7 +19,11 @@ namespace Test.Nuget.Please.Dont.Use
 
         public static int Sub(int a, int b) => a - b;
 
-        public static int Mult(int a, int b) => a * b;
+        /// <summary>Multiplies two values without overflowing the <see cref="int"/> range.</summary>
+        /// <param name="a">The first value.</param>
+        /// <param name="b">The second value.</param>
+        /// <returns>The product, as a <see cref="long"/>.</returns>
+        public static long Mult(int a, int b) => (long)a * b;
         public static int Div(int a, int b) => a / b;
 
         public static double Pow(double a, double b) => Math.Pow(a, b);
