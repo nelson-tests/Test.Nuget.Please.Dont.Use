@@ -73,6 +73,23 @@ namespace Test.Nuget.Please.Dont.Use.Tests
 
 
         [Fact]
+        public void MaxValueAndTwo_Mult_DoesNotOverflow()
+        {
+            // Arrange
+            var calc = new Calc(int.MaxValue, 2);
+
+
+            // Act
+            var act = calc.Mult();
+
+
+            // Assert
+            act.Should().Be(4294967294d);
+        }
+
+
+
+        [Fact]
         public void SevenAndThree_Mod_One()
         {
             // Arrange
