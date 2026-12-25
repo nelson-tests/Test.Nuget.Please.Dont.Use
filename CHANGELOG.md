@@ -1,3 +1,23 @@
+# [4.0.0](https://github.com/nelson-tests/Test.Nuget.Please.Dont.Use/compare/v3.0.0...v4.0.0) (2026-12-25)
+
+
+### Bug Fixes
+
+* **calc:** prevent integer overflow in Sum ([8205d9f](https://github.com/nelson-tests/Test.Nuget.Please.Dont.Use/commit/8205d9f4fd538fd632bcc1b784b6a750379cff77))
+* **greeting:** trim white space in WeTestMethod ([631af36](https://github.com/nelson-tests/Test.Nuget.Please.Dont.Use/commit/631af365ea28739dd6a7aad8cd4abef41ee941c0))
+
+
+### Features
+
+* **math:** add Min method ([82bdcde](https://github.com/nelson-tests/Test.Nuget.Please.Dont.Use/commit/82bdcde4e0a3539e738f82dc8c99aced4f25b49c))
+
+
+### BREAKING CHANGES
+
+* **calc:** Calc.Sum() now returns long instead of int. Recompile
+callers, and store the result in a long or cast it with
+checked((int)result).
+
 # [3.0.0](https://github.com/nelson-tests/Test.Nuget.Please.Dont.Use/compare/v2.0.0...v3.0.0) (2026-12-25)
 
 
