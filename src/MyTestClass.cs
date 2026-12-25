@@ -5,7 +5,10 @@ namespace Test.Nuget.Please.Dont.Use
     public static class MyTestClass
     {
         public static string MyTestMethod(int year) => $"Hello World. Year: {year}!!!";
-        public static string YourTestMethod(string name) => $"Hello {name}.";
+        /// <summary>Greets a person by name, ignoring surrounding white space.</summary>
+        /// <param name="name">The name to greet.</param>
+        /// <returns>The greeting.</returns>
+        public static string YourTestMethod(string name) => $"Hello {name?.Trim()}.";
         public static string Welcome() => $"Welcome!!";
         public static string WeTestMethod(string we) => $"We are {we}.";
 
