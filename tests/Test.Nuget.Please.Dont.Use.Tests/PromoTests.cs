@@ -64,6 +64,36 @@ namespace Test.Nuget.Please.Dont.Use.Tests
             // Assert
             act.Should().BeFalse();
         }
+
+        [Fact]
+        public void Age17_IsMinor_True()
+        {
+            // Arrange
+            var promo = new Promo(17);
+
+
+            // Act
+            var act = promo.IsMinor();
+
+
+            // Assert
+            act.Should().BeTrue();
+        }
+
+        [Fact]
+        public void Age18_IsMinor_False()
+        {
+            // Arrange
+            var promo = new Promo(18);
+
+
+            // Act
+            var act = promo.IsMinor();
+
+
+            // Assert
+            act.Should().BeFalse();
+        }
     }
 }
 
