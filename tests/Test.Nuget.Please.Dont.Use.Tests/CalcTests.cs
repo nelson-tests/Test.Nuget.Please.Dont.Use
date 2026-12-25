@@ -22,6 +22,17 @@ namespace Test.Nuget.Please.Dont.Use.Tests
         }
 
         [Fact]
+        public void MaxValueAndOne_Sum_DoesNotOverflow()
+        {
+            // Arrange && Act
+            var act = new Calc(int.MaxValue, 1).Sum();
+
+
+            // Assert
+            act.Should().Be(2147483648L);
+        }
+
+        [Fact]
         public void NineAnd2_SubSeven()
         {
             // Arrange
