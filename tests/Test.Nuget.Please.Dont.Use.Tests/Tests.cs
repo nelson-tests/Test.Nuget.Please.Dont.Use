@@ -98,6 +98,17 @@ namespace Test.Nuget.Please.Dont.Use.Tests
         }
 
         [Fact]
+        public void MaxValueAndTwo_Mult_DoesNotOverflow()
+        {
+            // Arrange && Act
+            var act = MyTestClass.Mult(int.MaxValue, 2);
+
+
+            // Assert
+            act.Should().Be(4294967294L);
+        }
+
+        [Fact]
         public void Test5()
         {
             // Arrange && Act
