@@ -94,6 +94,28 @@ namespace Test.Nuget.Please.Dont.Use.Tests
             // Assert
             act.Should().BeFalse();
         }
+
+        [Fact]
+        public void NegativeAge_Create_Throws()
+        {
+            // Arrange && Act
+            System.Action act = () => new Promo(-1);
+
+
+            // Assert
+            act.Should().Throw<System.ArgumentOutOfRangeException>().WithParameterName("age");
+        }
+
+        [Fact]
+        public void AgeZero_Create_Accepted()
+        {
+            // Arrange && Act
+            var act = new Promo(0);
+
+
+            // Assert
+            act.Age.Should().Be(0);
+        }
     }
 }
 
