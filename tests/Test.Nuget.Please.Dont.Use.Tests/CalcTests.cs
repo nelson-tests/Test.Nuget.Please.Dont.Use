@@ -151,5 +151,23 @@ namespace Test.Nuget.Please.Dont.Use.Tests
             // Assert
             act.Should().Be(0);
         }
+
+        [Theory]
+        [InlineData(2, 5, 32)]
+        [InlineData(7, 0, 1)]
+        [InlineData(2, -1, 0.5)]
+        public void Values_Pow_Result(int value1, int value2, double expected)
+        {
+            // Arrange
+            var calc = new Calc(value1, value2);
+
+
+            // Act
+            var act = calc.Pow();
+
+
+            // Assert
+            act.Should().Be(expected);
+        }
     }
 }

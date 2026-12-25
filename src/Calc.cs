@@ -28,6 +28,10 @@
         /// <returns>The remainder, which is zero when <see cref="Value2"/> is -1.</returns>
         /// <exception cref="System.DivideByZeroException"><see cref="Value2"/> is zero.</exception>
         public int Mod() => Value2 == -1 ? 0 : Value1 % Value2;
+
+        /// <summary>Raises the first value to the power of the second.</summary>
+        /// <returns><see cref="Value1"/> raised to <see cref="Value2"/>.</returns>
+        public double Pow() => System.Math.Pow(Value1, Value2);
     }
 
     
