@@ -16,7 +16,9 @@
 
         public int Sub() => Value1 - Value2;
         public double Div() => Value1 / Value2;
-        public double Mult() => Value1 * Value2;
+        /// <summary>Multiplies the two values without overflowing the <see cref="int"/> range.</summary>
+        /// <returns>The product of <see cref="Value1"/> and <see cref="Value2"/>.</returns>
+        public double Mult() => (double)Value1 * Value2;
         public int Mod() => Value1 % Value2;
     }
 
