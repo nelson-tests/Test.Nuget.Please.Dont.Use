@@ -32,6 +32,17 @@ namespace Test.Nuget.Please.Dont.Use.Tests
         }
 
         [Fact]
+        public void PaddedText_WeTestMethod_Trimmed()
+        {
+            // Arrange && Act
+            var act = MyTestClass.WeTestMethod("  happy  ");
+
+
+            // Assert
+            act.Should().Be("We are happy.");
+        }
+
+        [Fact]
         public void Test2()
         {
             // Arrange && Act
