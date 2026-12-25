@@ -23,5 +23,11 @@ namespace Test.Nuget.Please.Dont.Use
         public static int Div(int a, int b) => a / b;
 
         public static double Pow(double a, double b) => Math.Pow(a, b);
+
+        /// <summary>Returns the larger of two values.</summary>
+        /// <param name="a">The first value.</param>
+        /// <param name="b">The second value.</param>
+        /// <returns>The larger value.</returns>
+        public static int Max(int a, int b) => Math.Max(a, b);
     }
 }

@@ -120,6 +120,20 @@ namespace Test.Nuget.Please.Dont.Use.Tests
         }
 
         [Theory]
+        [InlineData(2, 5, 5)]
+        [InlineData(5, 2, 5)]
+        [InlineData(-3, -3, -3)]
+        public void TwoValues_Max_Larger(int a, int b, int expected)
+        {
+            // Arrange && Act
+            var act = MyTestClass.Max(a, b);
+
+
+            // Assert
+            act.Should().Be(expected);
+        }
+
+        [Theory]
         [InlineData(2, 5, 32)]
         [InlineData(3, 3, 27)]
         [InlineData(4, 2, 16)]
