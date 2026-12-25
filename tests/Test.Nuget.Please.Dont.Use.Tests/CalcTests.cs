@@ -69,5 +69,22 @@ namespace Test.Nuget.Please.Dont.Use.Tests
             // Assert
             act.Should().Be(12);
         }
+
+
+
+        [Fact]
+        public void SevenAndThree_Mod_One()
+        {
+            // Arrange
+            var calc = new Calc(7, 3);
+
+
+            // Act
+            var act = calc.Mod();
+
+
+            // Assert
+            act.Should().Be(1);
+        }
     }
 }
