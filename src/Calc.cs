@@ -15,7 +15,12 @@
         public int Sum() => Value1 + Value2;
 
         public int Sub() => Value1 - Value2;
-        public double Div() => Value1 / Value2;
+        /// <summary>Divides the first value by the second, keeping the fractional part.</summary>
+        /// <returns>
+        /// The quotient. When <see cref="Value2"/> is zero, returns an infinity, or <see cref="double.NaN"/>
+        /// if <see cref="Value1"/> is also zero.
+        /// </returns>
+        public double Div() => (double)Value1 / Value2;
         /// <summary>Multiplies the two values without overflowing the <see cref="int"/> range.</summary>
         /// <returns>The product of <see cref="Value1"/> and <see cref="Value2"/>.</returns>
         public double Mult() => (double)Value1 * Value2;
